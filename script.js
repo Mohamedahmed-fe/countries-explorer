@@ -31,6 +31,7 @@ const searchForm = document.querySelector("form");
 function applyFilters() {
   const text = searchInput.value.toLowerCase();
   const selected = regionSelect.value;
+  localStorage.setItem("region", selected);
 
   const result = countriesData.filter((c) => {
     const matchesName = c.name.toLowerCase().includes(text);
@@ -49,5 +50,10 @@ searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
 });
 
+const savedRegion = localStorage.getItem("region");
+if (savedRegion !== null) {
+    regionSelect.value = savedRegion;
+}
+
 // First render
-renderCountries(countriesData);
+applyFilters();
